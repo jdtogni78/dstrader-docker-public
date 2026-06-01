@@ -1,0 +1,37 @@
+services:
+  dstrader:
+    ports:
+      - "5901:5900"
+    environment:
+      - RUNTIME=prod
+      - DB_DATABASE=familyfund_prod
+      - DB_USERNAME=famfun_prod
+      # ${VAR:?…} fails the compose-up loudly if start_dstrader.sh hasn't sourced
+      # local/local.env.sh (or operator hasn't filled FAMFUN_PROD_PASSWORD).
+      - DB_PASSWORD=${DB_PASSWORD:?DB_PASSWORD not set — invoke via start_dstrader.sh, or source local/local.env.sh}
+
+  mariadb:
+    environment:
+      - ALLOW_EMPTY_PASSWORD=no
+      - MARIADB_USER=famfun_prod
+      - MARIADB_DATABASE=familyfund_prod
+      - MARIADB_PASSWORD=${MARIADB_PASSWORD:?MARIADB_PASSWORD not set — invoke via start_dstrader.sh, or source local/local.env.sh}
+      - MARIADB_ROOT_PASSWORD=${MARIADB_ROOT_PASSWORD:?MARIADB_ROOT_PASSWORD not set — invoke via start_dstrader.sh, or source local/local.env.sh}
+    ports:
+      - 3307:3306
+    volumes:
+      - ./datadir_prod:/var/lib/mysql
+      - ./mariadb-binlog.cnf:/etc/mysql/conf.d/binlog.cnf:ro
+
+  familyfund:
+    environment:
+      - DB_DATABASE=familyfund_prod
+      - DB_USERNAME=famfun_prod
+      - DB_PASSWORD=${DB_PASSWORD:?DB_PASSWORD not set — invoke via start_dstrader.sh, or source local/local.env.sh}
+      - APP_ENV=production
+    ports:
+      - 3001:8000
+
+  trading-calendar:
+    ports:
+      - 8002:80

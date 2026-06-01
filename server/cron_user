@@ -1,0 +1,29 @@
+# Example of job definition:
+# .---------------- minute (0 - 59)
+# |  .------------- hour (0 - 23)
+# |  |  .---------- day of month (1 - 31)
+# |  |  |  .------- month (1 - 12) OR jan,feb,mar,apr ...
+# |  |  |  |  .---- day of week (0 - 6) (Sunday=0 or 7) OR sun,mon,tue,wed,thu,fri,sat
+# |  |  |  |  |
+# *  *  *  *  *  command to be executed
+
+# docker non-root needs environment var
+DOCKER_HOST=unix:///run/user/1000/docker.sock
+# $HOME expands to the crontab owner's home — set this to an absolute path if
+# the file is installed for a user whose checkout lives elsewhere.
+DSTRADER_DIR=$HOME/dev/dstrader-docker/dstrader
+DSTRADER_LOG=/var/log/dstrader/prod/daily_run.log
+SCHED_LOG=/var/log/dstrader/prod/scheduler.log
+HEALTHCHECK_LOG=/var/log/dstrader/prod/health_check.log
+
+30 12    * * 2-6  ${DSTRADER_DIR}/runtime/health_check.sh prod >> ${HEALTHCHECK_LOG} 2>&1
+33 12    * * 1-5  ${DSTRADER_DIR}/runtime/start_dstrader.sh restart prod >> ${DSTRADER_LOG} 2>&1
+# Bring FamilyFund up with the correct .env after the dstrader stack starts but
+# before its ~12:45 price post, so dstrader's daily asset_prices POST to
+# familyfund:8000 actually lands. dstrader talks to FF only via HTTP (not the db
+# directly), so recreating db/familyfund here does not disrupt the run.
+36 12    * * 1-5  cd ${DSTRADER_DIR}/.. && ./server/dev/run_familyfund.sh prod >> ${DSTRADER_LOG} 2>&1
+00 14    * * 1-5  ${DSTRADER_DIR}/runtime/start_dstrader.sh stop prod >> ${DSTRADER_LOG} 2>&1
+50 12    * *   *  ${DSTRADER_DIR}/scheduler/run_scheduled_reports.sh 3001 >> ${SCHED_LOG} 2>&1
+
+#@reboot ${DSTRADER_DIR}/dstrader/runtime/daily_run.sh >> /var/log/dstrader/daily_run.log 2>&1

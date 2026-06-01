@@ -1,0 +1,354 @@
+{
+  "config_activex_unchecked": {
+    "_match_score": 1.0,
+    "notes": "",
+    "rect": [
+      284,
+      558,
+      20,
+      20
+    ],
+    "screenshot": "screenshots/canonical_paxos_dlg.png"
+  },
+  "dlg_crypto_checkbox": {
+    "_match_score": 1.0,
+    "notes": "",
+    "rect": [
+      287,
+      559,
+      63,
+      21
+    ],
+    "screenshot": "screenshots/canonical_paxos_dlg.png"
+  },
+  "dlg_crypto_confirm": {
+    "_match_score": 0.9995,
+    "notes": "",
+    "rect": [
+      98,
+      387,
+      171,
+      52
+    ],
+    "screenshot": "screenshots/transmit.png"
+  },
+  "dlg_crypto_confirm2": {
+    "_match_score": 0.9931,
+    "notes": "",
+    "rect": [
+      264,
+      300,
+      220,
+      54
+    ],
+    "screenshot": "screenshots/canonical_paxos_dlg.png"
+  },
+  "dlg_crypto_paxos": {
+    "_match_score": 1.0,
+    "notes": "",
+    "rect": [
+      242,
+      184,
+      260,
+      24
+    ],
+    "screenshot": "screenshots/canonical_paxos_dlg.png"
+  },
+  "dlg_crypto_transmit": {
+    "_match_score": 1.0,
+    "notes": "",
+    "rect": [
+      437,
+      604,
+      63,
+      26
+    ],
+    "screenshot": "screenshots/canonical_paxos_dlg.png"
+  },
+  "dlg_crypto_transmit2": {
+    "_match_score": 0.9914,
+    "notes": "",
+    "rect": [
+      436,
+      609,
+      67,
+      21
+    ],
+    "screenshot": "screenshots/canonical_paxos_dlg.png"
+  },
+  "dlg_paper": {
+    "_match_score": 1.0,
+    "notes": "",
+    "rect": [
+      497,
+      336,
+      317,
+      61
+    ],
+    "screenshot": "screenshots/paper_dlg.png"
+  },
+  "dlg_paper_button": {
+    "_match_score": 1.0,
+    "notes": "",
+    "rect": [
+      541,
+      504,
+      179,
+      20
+    ],
+    "screenshot": "screenshots/paper_dlg.png"
+  },
+  "login_live_live": {
+    "_match_score": 1.0,
+    "notes": "",
+    "rect": [
+      546,
+      286,
+      111,
+      25
+    ],
+    "screenshot": "screenshots/tws_login_live_login2.png"
+  },
+  "login_live_live2": {
+    "_match_score": 1.0,
+    "notes": "",
+    "rect": [
+      546,
+      286,
+      111,
+      25
+    ],
+    "screenshot": "screenshots/tws_login_live_login2.png"
+  },
+  "login_live_login": {
+    "_match_score": 0.9993,
+    "notes": "",
+    "rect": [
+      538,
+      444,
+      288,
+      44
+    ],
+    "screenshot": "screenshots/live1.png"
+  },
+  "login_live_login2": {
+    "_match_score": 0.9993,
+    "notes": "",
+    "rect": [
+      538,
+      444,
+      288,
+      44
+    ],
+    "screenshot": "screenshots/live1.png"
+  },
+  "login_live_paper": {
+    "_match_score": 1.0,
+    "notes": "",
+    "rect": [
+      648,
+      291,
+      96,
+      20
+    ],
+    "screenshot": "screenshots/live1.png"
+  },
+  "login_live_paper2": {
+    "_match_score": 1.0,
+    "notes": "",
+    "rect": [
+      645,
+      287,
+      93,
+      14
+    ],
+    "screenshot": "screenshots/tws_login_live_username2.png"
+  },
+  "login_live_username": {
+    "_match_score": 1.0,
+    "notes": "",
+    "rect": [
+      532,
+      332,
+      165,
+      44
+    ],
+    "screenshot": "screenshots/tws_login_live_username2.png"
+  },
+  "login_live_username2": {
+    "_match_score": 1.0,
+    "notes": "",
+    "rect": [
+      532,
+      332,
+      165,
+      44
+    ],
+    "screenshot": "screenshots/tws_login_live_username2.png"
+  },
+  "login_paper_live": {
+    "_match_score": 1.0,
+    "notes": "",
+    "rect": [
+      555,
+      286,
+      84,
+      18
+    ],
+    "screenshot": "screenshots/paper1.png"
+  },
+  "login_paper_live2": {
+    "_match_score": 1.0,
+    "notes": "",
+    "rect": [
+      554,
+      286,
+      82,
+      18
+    ],
+    "screenshot": "screenshots/tws_login_paper_login2.png"
+  },
+  "login_paper_login": {
+    "_match_score": 1.0,
+    "notes": "",
+    "rect": [
+      680,
+      469,
+      104,
+      21
+    ],
+    "screenshot": "screenshots/paper2.png"
+  },
+  "login_paper_login2": {
+    "_match_score": 1.0,
+    "notes": "",
+    "rect": [
+      679,
+      471,
+      105,
+      19
+    ],
+    "screenshot": "screenshots/tws_login_paper_login2.png"
+  },
+  "login_paper_paper": {
+    "_match_score": 1.0,
+    "notes": "",
+    "rect": [
+      646,
+      287,
+      93,
+      15
+    ],
+    "screenshot": "screenshots/paper2.png"
+  },
+  "login_paper_paper2": {
+    "_match_score": 1.0,
+    "notes": "",
+    "rect": [
+      644,
+      286,
+      96,
+      17
+    ],
+    "screenshot": "screenshots/tws_login_paper_live2.png"
+  },
+  "login_paper_username": {
+    "_match_score": 1.0,
+    "notes": "",
+    "rect": [
+      594,
+      345,
+      85,
+      20
+    ],
+    "screenshot": "screenshots/paper1.png"
+  },
+  "login_paper_username2": {
+    "_match_score": 1.0,
+    "notes": "",
+    "rect": [
+      594,
+      347,
+      82,
+      17
+    ],
+    "screenshot": "screenshots/tws_login_paper_live2.png"
+  },
+  "login_resend_notification": {
+    "_match_score": 0.993,
+    "notes": "",
+    "rect": [
+      635,
+      489,
+      150,
+      40
+    ],
+    "screenshot": "screenshots/tws_login_resend_notification.png"
+  },
+  "login_resend_notification2": {
+    "_match_score": 0.993,
+    "notes": "",
+    "rect": [
+      635,
+      489,
+      150,
+      40
+    ],
+    "screenshot": "screenshots/tws_login_resend_notification.png"
+  },
+  "main_menu_file": {
+    "_match_score": 1.0,
+    "notes": "",
+    "rect": [
+      5,
+      32,
+      40,
+      22
+    ],
+    "screenshot": "screenshots/canonical_paxos_dlg.png"
+  },
+  "main_menu_file2": {
+    "_match_score": 0.9933,
+    "notes": "",
+    "rect": [
+      10,
+      35,
+      45,
+      17
+    ],
+    "screenshot": "screenshots/exit.png"
+  },
+  "menu_file_exit": {
+    "_match_score": 1.0,
+    "notes": "",
+    "rect": [
+      25,
+      146,
+      36,
+      20
+    ],
+    "screenshot": "screenshots/exit.png"
+  },
+  "menu_file_exit2": {
+    "_match_score": 1.0,
+    "notes": "",
+    "rect": [
+      26,
+      146,
+      35,
+      19
+    ],
+    "screenshot": "screenshots/exit.png"
+  },
+  "menu_global_config": {
+    "_match_score": 0.9939,
+    "notes": "",
+    "rect": [
+      22,
+      314,
+      133,
+      15
+    ],
+    "screenshot": "screenshots/exit.png"
+  }
+}

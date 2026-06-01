@@ -1,0 +1,20 @@
+# Example of job definition:
+# .---------------- minute (0 - 59)
+# |  .------------- hour (0 - 23)
+# |  |  .---------- day of month (1 - 31)
+# |  |  |  .------- month (1 - 12) OR jan,feb,mar,apr ...
+# |  |  |  |  .---- day of week (0 - 6) (Sunday=0 or 7) OR sun,mon,tue,wed,thu,fri,sat
+# |  |  |  |  |
+# *  *  *  *  *  command to be executed
+
+# $HOME expands to the crontab owner's home — set this to an absolute path if
+# the file is installed for a user whose checkout lives elsewhere.
+DSTRADER_DIR=$HOME/dev/dstrader-docker/dstrader
+
+# Sleep & Wake for run
+45 13  *  *  *  ${DSTRADER_DIR}/opt/wake_up.sh 12 30 >> /var/log/dstrader/wake_dstrader.log 2>&1
+
+# Backups
+10  3  *  *  * export DSTRADER_DIR && ${DSTRADER_DIR}/opt/backup.sh >> /var/log/dstrader/backup.log 2>&1
+00 13  *  *  * export DSTRADER_DIR && ${DSTRADER_DIR}/opt/backup.sh >> /var/log/dstrader/backup.log 2>&1
+10 23  *  *  * export DSTRADER_DIR && ${DSTRADER_DIR}/opt/backup.sh >> /var/log/dstrader/backup.log 2>&1

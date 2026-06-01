@@ -1,0 +1,29 @@
+# SOPS + age secret management for dstrader-docker.
+#
+# Replaces the legacy GPG `.encr` pipeline, which committed the PRIVATE key
+# (dstrader_private.pgp) into the repo — the root cause of the secret exposure
+# (see docs/security/HISTORY-AUDIT-SUMMARY.md; detailed ledger in the private
+# companion repo jdtogni78/dstrader-secrets under secrets/dstrader-docker/docs/).
+# With SOPS+age, only PUBLIC keys live in
+# this file; each host keeps its own PRIVATE age key at
+# ~/.config/sops/age/keys.txt (never committed) and the container bind-mounts it.
+# Full runbook: SOPS_AGE_PROD.md (in the private dstrader-secrets companion repo).
+#
+# Recipients (keep in sync with the table in SOPS_AGE_PROD.md):
+#   dev mac           : age1lly665awldpa0dnk06atyk2fvg3e6v52u7wyh2yds0cud79n033qmt9wra
+#   trading server    : TODO — generate on the server (SOPS_AGE_PROD.md §2),
+#       add its public key below, then re-wrap: sops updatekeys secrets/**/*.sops
+# NOTE: sops matches these rules against the ENCRYPT INPUT path. The plaintext
+# property files (dstrader/<runtime>/{auto_login,mail}.properties) are the input;
+# the committed output lives under secrets/<runtime>/*.sops.
+creation_rules:
+  # the plaintext property files we encrypt, wherever they sit
+  - path_regex: (^|/)(auto_login|mail)\.properties$
+    key_groups:
+      - age:
+          - age1lly665awldpa0dnk06atyk2fvg3e6v52u7wyh2yds0cud79n033qmt9wra
+  # anything encrypted directly under secrets/ (manual / in-place edits)
+  - path_regex: ^secrets/.*
+    key_groups:
+      - age:
+          - age1lly665awldpa0dnk06atyk2fvg3e6v52u7wyh2yds0cud79n033qmt9wra

@@ -1,0 +1,75 @@
+services:
+  dstrader:
+    container_name: dstrader
+    build: dstrader-docker
+    volumes:
+      - ./dstrader-docker/dstrader:/root/dstrader/
+      # tws.xml deliberately not bind-mounted — TWS recreates the profile on
+      # first launch (a one-time interactive run may be needed to re-set
+      # window prefs). See SOP r2 remediation.
+      - ./dstrader-docker/dstrader/tws_profile/jts.ini:/root/Jts/jts.ini
+      - ./dstrader-docker/vnc:/root/.vnc
+      # SOPS+age key (replaces the legacy ~/.gnupg mount). Private key never committed.
+      # ${HOME} resolves to the user running `docker compose` — typically the dev
+      # on the laptop, or the deploy user on the trading host.
+      - ${HOME}/.config/sops/age:/root/.config/sops/age:ro
+      # Sibling PRIVATE repo `jdtogni78/dstrader-secrets` carries the legacy GPG
+      # `.encr` credential ciphertext (no longer committed in this repo, see #27).
+      # Compose fails loudly if the clone is missing — pull it next to dstrader-docker/.
+      - ./dstrader-secrets/secrets/dstrader-docker:/root/dstrader-secrets:ro
+    environment:
+      - TZ=America/Los_Angeles
+      - SECRETS_BACKEND=sops
+      - SOPS_AGE_KEY_FILE=/root/.config/sops/age/keys.txt
+      - DSTRADER_DONT_EXECUTE_ORDERS=$DSTRADER_DONT_EXECUTE_ORDERS
+      - DSTRADER_DONT_RUN_STRATEGY=$DSTRADER_DONT_RUN_STRATEGY
+      - DSTRADER_DONT_VALIDATE_TRADING_HOURS=$DSTRADER_DONT_VALIDATE_TRADING_HOURS
+      - DSTRADER_TEST=yes
+    depends_on:
+      - mariadb
+
+  mariadb:
+    container_name: db
+    image: mariadb:lts
+    restart: on-failure
+    environment:
+      - ALLOW_EMPTY_PASSWORD=no
+
+  familyfund:
+    tty: true
+    container_name: familyfund
+    build: ./FamilyFund/app1
+    restart: on-failure
+    environment:
+      - DB_HOST=mariadb
+    depends_on:
+      - mariadb
+    extra_hosts:
+      - noreply.domain.com:127.0.0.1
+    volumes:
+      - ./FamilyFund/app1/family-fund-app:/app
+      - ./FamilyFund/app1/family-fund-app/docker_tmp:/tmp
+
+  mailhog:
+    image: mailhog/mailhog
+    container_name: mail
+    logging:
+      driver: 'none'  # disable saving logs
+    restart: on-failure
+    ports:
+      - 1025:1025 # smtp server
+      - 8025:8025 # web ui
+
+  quickchart:
+    image: ianw/quickchart
+    container_name: quickchart
+    restart: on-failure
+
+  trading-calendar:
+    image: ghcr.io/apptastic-software/trading-calendar:latest
+    container_name: trading-calendar
+    restart: on-failure
+    ports:
+      - 8000:80
+    environment:
+      - TZ=America/Los_Angeles

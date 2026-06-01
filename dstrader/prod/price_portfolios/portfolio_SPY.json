@@ -1,0 +1,13 @@
+{
+  "accountName" : "acct1",
+  "stocks" : [
+    {"symbol": "SPY",  "type": "STK", "targetShare": 0.0, "deviationTrigger": 0.0},
+  ],
+  "cashTarget":  1.0,
+  "source": "FFIB",
+  "cashReserveTarget": 0.05,
+  "maxSingleOrder" : 0.25,
+  "runState": {
+    "rebalancePeriod": 90
+  }
+}

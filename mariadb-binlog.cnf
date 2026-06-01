@@ -1,0 +1,25 @@
+# MariaDB Binary Logging Configuration
+# This file enables binary logging for point-in-time recovery and auditing
+
+[mysqld]
+# Enable binary logging
+log_bin = /var/lib/mysql/mysql-bin
+binlog_format = ROW
+
+# Expire binlogs after 7 days to prevent filling disk
+# Adjust this based on your backup schedule
+expire_logs_days = 7
+
+# Max size per binlog file (default 1GB)
+max_binlog_size = 100M
+
+# Server ID (required for replication, use unique ID)
+server_id = 1
+
+# Sync binlog to disk after each write for durability
+# 1 = sync after each commit (safest but slower)
+# 0 = rely on OS to sync (faster but less safe)
+sync_binlog = 1
+
+# Log all databases (no restrictions)
+# This will log everything including system databases for complete auditability

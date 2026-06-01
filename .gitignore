@@ -1,0 +1,69 @@
+**/.DS_Store
+**/__pycache__/
+**/*.pyc
+.claude-agents
+# autologin-image skill: review/index.html is regenerated from rects.json
+dstrader/auto_login/review/
+dstrader/prod/mail.properties
+dstrader/stage/mail.properties
+datadir_dev/
+.claude/
+.idea/
+*.iml
+com/
+local/deploy_logs/
+# operator-specific deploy settings (IP/MAC/user). Tracked twin: local.env.sh.example
+local/local.env.sh
+
+# --- secret/PII hardening (go-public prep, mirrors FamilyFund SECRET-ROTATION-PLAN §5) ---
+# env files: ignore all, keep an example
+.env
+.env.*
+!.env.example
+# private keys must NEVER be committed again (the history audit removed
+# dstrader_private.pgp / database_private.pgp). Public .pgp keys stay allowed.
+*_private.pgp
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+id_rsa
+id_ed25519
+# plaintext credential/property files. The encrypted .encr twins now live in
+# the PRIVATE companion repo jdtogni78/dstrader-secrets (see #27); the broad
+# *.encr rule below makes sure they can't sneak back into this (public-bound)
+# repo either.
+auto_login.properties
+auto_login.properties.*
+# Encrypted GPG ciphertext (legacy backend). Always private now.
+*.encr
+# Legacy GPG passphrase — now lives in dstrader-secrets companion (see #27 pattern)
+*.passphrase
+**/vnc/passwd
+# Proprietary trading-engine JARs — now live in dstrader-secrets companion
+# (Java bytecode is trivially decompilable, so this is effectively source).
+# Runtime reads them from $DSTRADER_SECRETS_DIR/jars/.
+*.jar
+# pyautogui reference images for TWS auto-login — some screenshots contain
+# real account-number text, so they live in the dstrader-secrets companion.
+# Runtime reads them from $DSTRADER_IMAGES_DIR (default /root/dstrader-secrets/images).
+dstrader/auto_login/images/
+# TWS user profile — auto-recreated by TWS on launch, may capture local state.
+dstrader/tws_profile/tws.xml
+# raw DB datadirs / dumps / binlogs (never commit a database)
+**/datadir*/
+*.ibd
+*.frm
+*.sql.gz
+mysql-bin.*
+# logs
+**/*.log
+**/*.log.[0-9]*
+
+# --- SOPS: commit ONLY encrypted secrets under secrets/, never plaintext ---
+secrets/**
+!secrets/**/
+!secrets/**/*.sops
+!secrets/README.md

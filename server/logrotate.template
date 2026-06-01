@@ -1,0 +1,29 @@
+# logrotate config for the dstrader prod stack.
+#
+# logrotate has no env-var expansion, so substitute __REMOTE_USER__ with the
+# real deploy user before installing to /etc/logrotate.d/dstrader, e.g.:
+#     sed "s/__REMOTE_USER__/$(whoami)/g" server/logrotate.template \
+#       | sudo tee /etc/logrotate.d/dstrader > /dev/null
+
+/var/log/dstrader/*.log /var/log/dstrader/*/*.log {
+  daily
+  missingok
+  rotate 30
+  compress
+  create 664 __REMOTE_USER__ __REMOTE_USER__
+}
+
+/home/__REMOTE_USER__/dev/dstrader-docker/dstrader/auto_login/tmp/* {
+  daily
+  missingok
+  rotate 30
+  create 664 __REMOTE_USER__ __REMOTE_USER__
+}
+
+/home/__REMOTE_USER__/dev/FamilyFund/app1/family-fund-app/storage/logs/*.log {
+  daily
+  missingok
+  rotate 30
+  compress
+  create 664 __REMOTE_USER__ __REMOTE_USER__
+}

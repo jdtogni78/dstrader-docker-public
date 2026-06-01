@@ -1,0 +1,17 @@
+# Example of job definition:
+# .---------------- minute (0 - 59)
+# |  .------------- hour (0 - 23)
+# |  |  .---------- day of month (1 - 31)
+# |  |  |  .------- month (1 - 12) OR jan,feb,mar,apr ...
+# |  |  |  |  .---- day of week (0 - 6) (Sunday=0 or 7) OR sun,mon,tue,wed,thu,fri,sat
+# |  |  |  |  |
+# *  *  *  *  *  command to be executed
+
+# wake_dstrader.sh lives in the operator's home dir on the jump host.
+# crond expands $HOME based on the cron table owner (here: root → /root). If
+# the script lives under a different user, replace $HOME with an absolute path.
+#
+# wake_dstrader.sh requires $DSTRADER_MAC. Set it either in $HOME/wake_dstrader.env
+# (sourced by the script) or directly in this crontab, e.g.:
+#   DSTRADER_MAC=AA:BB:CC:DD:EE:FF
+* * * * * $HOME/wake_dstrader.sh >> /var/log/wake_dstrader.log 2>&1

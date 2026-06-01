@@ -1,0 +1,12 @@
+title = "dstrader-docker Gitleaks Configuration"
+
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Third-party / vendored / generated code is not ours to secret-scan."
+paths = [
+  '''(^|/)vendor/''',
+  '''(^|/)node_modules/''',
+  '''(^|/)__pycache__/''',
+]

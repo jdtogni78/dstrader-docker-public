@@ -1,0 +1,14 @@
+{
+  "accountName" : "U0000005",
+  "stocks" : [
+    {"symbol": "GTIP",   "type": "STK", "targetShare": 0.0, "deviationTrigger": 0.0}
+  ],
+  "source": "FFIB",
+  "cashTarget":  1.0,
+  "cashReserveTarget": 0.05,
+  "maxSingleOrder": 0.20,
+  "minimumOrder": 100.0,
+  "runState": {
+    "rebalancePeriod": 90
+  }
+}

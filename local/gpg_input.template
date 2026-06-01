@@ -1,0 +1,9 @@
+%echo Generating a basic OpenPGP key
+Key-Type: RSA
+Key-Length: 3072
+Name-Real: DSTrader Server
+Name-Email: docker@dev.local
+Expire-Date: 0
+Passphrase: %GPG_PASSWORD%
+%commit
+%echo Generating... done

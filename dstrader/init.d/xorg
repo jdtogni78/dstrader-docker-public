@@ -1,0 +1,26 @@
+#!/bin/bash -e
+
+XORG=/usr/bin/X
+PID_FILE=~/xorg_${DISPLAY:1}.pid
+case "$1" in
+  start)
+    echo -n "[xorg] Starting virtual X"
+    /sbin/start-stop-daemon --start --quiet --pidfile $PID_FILE --make-pidfile --background --exec $XORG
+    sleep 2
+    echo "."
+    ;;
+  stop)
+    echo -n "[xorg] Stopping virtual X"
+    /sbin/start-stop-daemon --stop --quiet --pidfile $PID_FILE
+    sleep 2
+    echo "."
+    ;;
+  restart)
+    $0 stop
+    $0 start
+    ;;
+  *)
+  echo "[xorg] Usage: ~/dstrader/init.d/xorg {start|stop|restart}"
+  exit 1
+esac
+exit 0

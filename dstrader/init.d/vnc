@@ -1,0 +1,27 @@
+#!/bin/bash -e
+
+VNC=/usr/bin/x11vnc
+VNC_ROOT=~/.vnc
+VNC_ARGS="-forever -rfbport 5900 -rfbauth $VNC_ROOT/passwd \
+  -noxdamage -o $VNC_ROOT/x11vnc.log -display $DISPLAY"
+PID_FILE=$VNC_ROOT/pid
+case "$1" in
+  start)
+    echo -n "[vnc] Starting x11vnc"
+    /sbin/start-stop-daemon --start --pidfile $PID_FILE --make-pidfile --background --exec $VNC -- $VNC_ARGS
+    echo "."
+    ;;
+  stop)
+    echo -n "[vnc] Stopping x11vnc"
+    /sbin/start-stop-daemon --stop --quiet --pidfile $PID_FILE
+    echo "."
+    ;;
+  restart)
+    $0 stop
+    $0 start
+    ;;
+  *)
+  echo "[vnc] Usage: /etc/init.d/vnc {start|stop|restart}"
+  exit 1
+esac
+exit 0

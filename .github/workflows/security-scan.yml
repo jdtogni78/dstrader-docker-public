@@ -1,0 +1,31 @@
+name: Security Scan
+
+# Portable secret-scan gate, ported from FamilyFund's security-scan.yml
+# (docs/security/SECRET-ROTATION-PLAN.md §5). Working-tree scan matches the
+# local .githooks/pre-commit; the pre-push hook covers outgoing history.
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+  schedule:
+    - cron: "17 10 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  gitleaks:
+    name: Secret Scan
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Run Gitleaks (working tree)
+        run: |
+          docker run --rm -v "$PWD:/repo" -w /repo ghcr.io/gitleaks/gitleaks:latest \
+            detect --source /repo --no-git --redact --config /repo/.gitleaks.toml

@@ -1,0 +1,34 @@
+services:
+  dstrader:
+    ports:
+      - "5900:5900"
+    environment:
+      - RUNTIME=stage
+      - DB_DATABASE=familyfund_dev
+      - DB_USERNAME=root
+      # ${VAR:?…} fails the compose-up loudly if start_dstrader.sh hasn't sourced
+      # local/local.env.sh (or operator hasn't filled MARIADB_STAGE_ROOT_PASSWORD).
+      - DB_PASSWORD=${DB_PASSWORD:?DB_PASSWORD not set — invoke via start_dstrader.sh, or source local/local.env.sh}
+
+  mariadb:
+    environment:
+      - ALLOW_EMPTY_PASSWORD=no
+      - MARIADB_USER=famfun_dev
+      - MARIADB_DATABASE=familyfund_dev
+      - MARIADB_PASSWORD=${MARIADB_PASSWORD:?MARIADB_PASSWORD not set — invoke via start_dstrader.sh, or source local/local.env.sh}
+      - MARIADB_ROOT_PASSWORD=${MARIADB_ROOT_PASSWORD:?MARIADB_ROOT_PASSWORD not set — invoke via start_dstrader.sh, or source local/local.env.sh}
+    ports:
+      - 3306:3306
+    volumes:
+      - ./datadir_dev:/var/lib/mysql
+      - ./mariadb-binlog.cnf:/etc/mysql/conf.d/binlog.cnf:ro
+
+  familyfund:
+    environment:
+      - DB_DATABASE=familyfund_dev
+      - DB_USERNAME=root
+      - DB_PASSWORD=${DB_PASSWORD:?DB_PASSWORD not set — invoke via start_dstrader.sh, or source local/local.env.sh}
+      - APP_ENV=stage
+    ports:
+      - 3000:8000
+

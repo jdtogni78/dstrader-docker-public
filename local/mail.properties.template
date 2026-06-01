@@ -1,0 +1,5 @@
+mail.from=%EMAIL_FROM%
+mail.smtp.host=smtp.gmail.com
+mail.smtp.port=587
+mail.smtp.user=%EMAIL_USER%
+mail.smtp.password=%EMAIL_PASSWORD%
